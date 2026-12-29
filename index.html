@@ -382,6 +382,11 @@ footer{
   });
 
   function showView(id) {
+    // Unlisted survey preview: intentionally not shown in the website navigation.
+    if (id === '116-village-cc279d94b58a103bcb') {
+      location.replace('./forms/116-village-cc279d94b58a103bcb/');
+      return;
+    }
     const selected = views.find(view => view.id === id) || views[0];
 
     views.forEach(view => {
